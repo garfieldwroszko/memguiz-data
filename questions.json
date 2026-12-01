@@ -1,0 +1,201 @@
+[
+  {
+    "id": 1,
+    "type": "choice",
+    "question": "Gdzie przechowywane są zmienne lokalne funkcji?",
+    "answers": ["Na stercie", "Na stosie", "W pamięci ROM", "Na dysku"],
+    "correct": 1,
+    "hint": "Ta struktura działa według zasady LIFO."
+  },
+  {
+    "id": 2,
+    "type": "choice",
+    "question": "Który obszar pamięci służy do dynamicznej alokacji obiektów (np. przez new lub malloc)?",
+    "answers": ["Stos", "Sterta", "Rejestry procesora", "Segment kodu"],
+    "correct": 1,
+    "hint": "Po angielsku nazywa się heap."
+  },
+  {
+    "id": 3,
+    "type": "truefalse",
+    "question": "Alokacja pamięci na stosie jest zazwyczaj szybsza niż na stercie.",
+    "correct": true,
+    "hint": "Na stosie wystarczy przesunąć jeden wskaźnik."
+  },
+  {
+    "id": 4,
+    "type": "choice",
+    "question": "Co oznacza błąd „stack overflow”?",
+    "answers": [
+      "Przepełnienie sterty",
+      "Wyczerpanie miejsca na stosie, np. przez zbyt głęboką rekurencję",
+      "Brak miejsca na dysku",
+      "Utratę połączenia z siecią"
+    ],
+    "correct": 1,
+    "hint": "Pomyśl o funkcji, która wywołuje samą siebie bez końca."
+  },
+  {
+    "id": 5,
+    "type": "choice",
+    "question": "Jak nazywa się mechanizm zarządzania pamięcią w języku Swift?",
+    "answers": ["Garbage Collector", "ARC", "Mark-and-sweep", "Ręczne wywołanie free()"],
+    "correct": 1,
+    "hint": "To skrót od Automatic Reference Counting."
+  },
+  {
+    "id": 6,
+    "type": "truefalse",
+    "question": "ARC w Swifcie to garbage collector, który cyklicznie skanuje pamięć w tle.",
+    "correct": false,
+    "hint": "ARC liczy referencje i zwalnia obiekt od razu, gdy licznik spadnie do zera."
+  },
+  {
+    "id": 7,
+    "type": "choice",
+    "question": "Co oznacza słowo kluczowe weak przy referencji w Swifcie?",
+    "answers": [
+      "Referencja zwiększająca licznik referencji",
+      "Referencja niezwiększająca licznika, automatycznie ustawiana na nil po zwolnieniu obiektu",
+      "Tworzy kopię obiektu",
+      "Oznacza stałą, której nie można zmienić"
+    ],
+    "correct": 1,
+    "hint": "Słaba referencja nie utrzymuje obiektu przy życiu."
+  },
+  {
+    "id": 8,
+    "type": "choice",
+    "question": "Jaki jest główny problem mechanizmu liczenia referencji (ARC)?",
+    "answers": [
+      "Długie pauzy podczas sprzątania pamięci",
+      "Cykle referencji (retain cycles)",
+      "Brak obsługi klas",
+      "Fragmentacja stosu"
+    ],
+    "correct": 1,
+    "hint": "Dwa obiekty trzymające się nawzajem nigdy nie osiągną licznika zero."
+  },
+  {
+    "id": 9,
+    "type": "truefalse",
+    "question": "W Swifcie struktury (struct) są typami wartościowymi, a klasy typami referencyjnymi.",
+    "correct": true,
+    "hint": "Przypisanie struktury do nowej zmiennej tworzy kopię."
+  },
+  {
+    "id": 10,
+    "type": "choice",
+    "question": "W jaki sposób środowisko uruchomieniowe Androida (ART) zwalnia nieużywane obiekty?",
+    "answers": [
+      "Przez liczenie referencji",
+      "Przez garbage collector",
+      "Programista musi wywołać free()",
+      "System zamyka aplikację"
+    ],
+    "correct": 1,
+    "hint": "Kotlin i Java działają tu podobnie."
+  },
+  {
+    "id": 11,
+    "type": "truefalse",
+    "question": "Garbage collector potrafi zwolnić obiekty tworzące cykl referencji, jeśli żaden z nich nie jest osiągalny z korzeni (GC roots).",
+    "correct": true,
+    "hint": "GC sprawdza osiągalność, a nie liczbę referencji."
+  },
+  {
+    "id": 12,
+    "type": "choice",
+    "question": "Czym jest wyciek pamięci (memory leak)?",
+    "answers": [
+      "Odczytem pamięci innego procesu",
+      "Pamięcią, która nie jest już potrzebna, ale nie zostaje zwolniona",
+      "Zapisem danych na dysk",
+      "Przepełnieniem stosu"
+    ],
+    "correct": 1,
+    "hint": "Zużycie pamięci przez aplikację rośnie z czasem bez powodu."
+  },
+  {
+    "id": 13,
+    "type": "choice",
+    "question": "Co jest typową przyczyną wycieku pamięci w aplikacji na Androida?",
+    "answers": [
+      "Statyczne pole przechowujące referencję do Activity",
+      "Używanie val zamiast var",
+      "Zbyt wiele plików layoutu XML",
+      "Wywoływanie Log.d()"
+    ],
+    "correct": 0,
+    "hint": "Activity jest niszczona np. przy obrocie ekranu, a coś nadal ją trzyma."
+  },
+  {
+    "id": 14,
+    "type": "choice",
+    "question": "Która biblioteka służy do wykrywania wycieków pamięci na Androidzie?",
+    "answers": ["LeakCanary", "Retrofit", "Glide", "Room"],
+    "correct": 0,
+    "hint": "Nazwa nawiązuje do kanarka w kopalni."
+  },
+  {
+    "id": 15,
+    "type": "choice",
+    "question": "Którym narzędziem Xcode można wykryć wycieki pamięci w aplikacji iOS?",
+    "answers": ["Instruments (Leaks)", "Interface Builder", "TestFlight", "CocoaPods"],
+    "correct": 0,
+    "hint": "To narzędzie do profilowania aplikacji."
+  },
+  {
+    "id": 16,
+    "type": "truefalse",
+    "question": "Użycie [weak self] w domknięciu (closure) w Swifcie pomaga uniknąć cyklu referencji.",
+    "correct": true,
+    "hint": "Domknięcie domyślnie trzyma silną referencję do przechwyconych obiektów."
+  },
+  {
+    "id": 17,
+    "type": "choice",
+    "question": "Czym jest fragmentacja pamięci?",
+    "answers": [
+      "Podziałem wolnej pamięci na małe, nieciągłe fragmenty",
+      "Fizycznym uszkodzeniem kości RAM",
+      "Kompresją danych w pamięci",
+      "Przeniesieniem danych do pliku wymiany"
+    ],
+    "correct": 0,
+    "hint": "Wolnego miejsca jest dużo, ale żaden kawałek nie jest wystarczająco duży."
+  },
+  {
+    "id": 18,
+    "type": "choice",
+    "question": "Do czego służy pamięć wirtualna?",
+    "answers": [
+      "Zwiększa fizyczną ilość RAM",
+      "Daje każdemu procesowi własną przestrzeń adresową, mapowaną na pamięć fizyczną",
+      "Przyspiesza taktowanie procesora",
+      "Szyfruje dane w pamięci"
+    ],
+    "correct": 1,
+    "hint": "Proces widzi adresy, które system tłumaczy na prawdziwe."
+  },
+  {
+    "id": 19,
+    "type": "truefalse",
+    "question": "Wiszący wskaźnik (dangling pointer) wskazuje na pamięć, która została już zwolniona.",
+    "correct": true,
+    "hint": "Obiekt już nie istnieje, ale adres nadal jest zapamiętany."
+  },
+  {
+    "id": 20,
+    "type": "choice",
+    "question": "Co robi Android, gdy w systemie zaczyna brakować pamięci?",
+    "answers": [
+      "Zatrzymuje procesor",
+      "Zamyka procesy działające w tle (Low Memory Killer)",
+      "Usuwa pliki użytkownika",
+      "Restartuje telefon"
+    ],
+    "correct": 1,
+    "hint": "Najpierw cierpią aplikacje, których akurat nie widzisz."
+  }
+]
